@@ -1,16 +1,17 @@
 class Solution:
     def trap(self, height: List[int]) -> int:
-        left, right = 0, len(height)-1
-        leftMax = height[left]
-        rightMax = height[right]
-        res = 0
-        while left < right:
-            if leftMax < rightMax:
-                left+=1
-                leftMax = max(leftMax,height[left])
-                res += leftMax - height[left]
+        l, r = 0, len(height)-1
+        maxL, maxR = height[l], height[r] 
+        amount = 0
+        
+        while l < r:
+            if maxL < maxR:
+                l += 1
+                maxL = max(maxL, height[l])
+                area = maxL-height[l]
             else:
-                right -= 1
-                rightMax = max(rightMax, height[right])
-                res += rightMax - height[right]
-        return res
+                r -= 1
+                maxR = max(maxR, height[r])
+                area = maxR-height[r]
+            amount += area
+        return amount
