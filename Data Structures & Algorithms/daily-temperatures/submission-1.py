@@ -1,10 +1,17 @@
+class Day:
+    def __init__(self, i, temp):
+        self.i = i
+        self.temp = temp
 class Solution:
+
     def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
-        stack = []
         res = [0]*len(temperatures)
-        for i, t in enumerate(temperatures):
-            while stack and stack[-1][1] < t:
-                stackI, stackT = stack.pop()
-                res[stackI] = i-stackI
-            stack.append((i, t))
+        stack = []
+
+        for i, temp in enumerate(temperatures):
+            while stack and stack[-1].temp < temp:
+                day = stack.pop()
+                res[day.i] = (i-day.i)
+            stack.append(Day(i, temp))
         return res
+        
