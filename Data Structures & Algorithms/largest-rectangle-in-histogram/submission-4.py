@@ -1,18 +1,17 @@
+class Bar:
+    def __init__(self, i, height):
+        self.i = i
+        self.height = height
+
 class Solution:
     def largestRectangleArea(self, heights: List[int]) -> int:
-        stack = []
+        stack =[]
         maxA = 0
-
-        for i,h in enumerate(heights):
-            startI = i
-            while stack and stack[-1][1] > h:
-                stackI, stackH = stack.pop()
-                maxA = max(maxA, (i-stackI)*stackH)
-                startI = stackI
-            stack.append((startI, h))
-        
-        while stack:
-            stackI, stackH = stack.pop()
-            maxA = max(maxA, stackH * (len(heights)-stackI))
+        n = len(heights)
+        for i in range(n + 1):
+            while stack and (i == n or heights[stack[-1]] > heights[i]):
+                height = heights[stack.pop()]
+                width = i if not stack else i-stack[-1]-1
+                maxA = max(maxA, height*width)
+            stack.append(i)
         return maxA
-
