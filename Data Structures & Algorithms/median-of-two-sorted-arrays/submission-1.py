@@ -7,6 +7,7 @@ class Solution:
         total = len(A) + len(B)
         half = total//2
         l, r = 0, len(A)-1
+
         while True:
             i = l + (r-l)//2
             j = half-i-2
@@ -20,8 +21,8 @@ class Solution:
                 if total % 2:
                     return min(Aright, Bright)
                 else:
-                    return (max(Aleft, Bleft) + min(Aright, Bright))/2
-            elif Bleft > Aright:
-                l = i + 1
-            else:
+                    return (max(Aleft, Bleft)+ min(Aright, Bright))/2
+            elif Aleft > Bright:
                 r = i - 1
+            else:
+                l = i + 1
