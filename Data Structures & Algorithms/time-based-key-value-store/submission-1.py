@@ -1,24 +1,27 @@
+class TimeValue:
+    def __init__(self, time, value):
+        self.time = time
+        self.value = value
 class TimeMap:
 
     def __init__(self):
         self.map = defaultdict(list)
-        
 
     def set(self, key: str, value: str, timestamp: int) -> None:
-        self.map[key].append((value,timestamp))
+        self.map[key].append(TimeValue(timestamp, value))
         
 
     def get(self, key: str, timestamp: int) -> str:
+        values = self.map.get(key, None)
         res = ""
-        if key in self.map:
-            arr = self.map[key]
-            l, r = 0, len(arr)-1
+        if values:
+            l, r = 0, len(values)-1
             while l <= r:
-                mid = l+(r-l)//2
-                if arr[mid][1] == timestamp:
-                    return arr[mid][0]
-                elif arr[mid][1] < timestamp:
-                    res = arr[mid][0]
+                mid = l + (r-l)//2
+                if timestamp == values[mid].time:
+                    return values[mid].value
+                elif values[mid].time < timestamp:
+                    res = values[mid].value
                     l = mid + 1
                 else:
                     r = mid - 1
