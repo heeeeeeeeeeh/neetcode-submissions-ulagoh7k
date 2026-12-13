@@ -7,13 +7,14 @@
 class Solution:
     def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
         dummy = ListNode(0,head)
-        right = head
+        left, right = dummy, dummy.next
         while n > 0:
             n -= 1
             right = right.next
-        left = dummy
+        
         while right:
             left = left.next
             right = right.next
+
         left.next = left.next.next
         return dummy.next
