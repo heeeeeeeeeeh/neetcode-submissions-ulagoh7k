@@ -9,12 +9,16 @@ class Node:
 
 class Solution:
     def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':
-        new = defaultdict(lambda : Node(0))
-        new[None] = None
-        cur = head
-        while cur:
-            new[cur].val = cur.val
-            new[cur].random = new[cur.random]
-            new[cur].next = new[cur.next]
+        oldNode = defaultdict(lambda: Node(0))
+        oldNode[None] = None
+        newHead = Node(0)
+        cur = newHead
+        while head:
+            cur.next = oldNode[head]
             cur = cur.next
-        return new[head]
+            cur.random = oldNode[head.random]
+            cur.val = head.val
+            head = head.next
+        return newHead.next
+
+            
