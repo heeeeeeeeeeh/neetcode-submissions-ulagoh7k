@@ -6,27 +6,28 @@
 
 class Solution:
     def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:
-        dummy = prevGroup = ListNode(0, head)
-
+        dummy = ListNode(0, head)
+        prevGroup = dummy
         while True:
-            kth = self.getKthNode(prevGroup, k)
+            kth = getKth(prevGroup, k)
             if not kth:
                 break
             
-            nextGroup = prev = kth.next
+            nextGroup = kth.next
+            prev = nextGroup
             cur = prevGroup.next
             while cur != nextGroup:
                 tmp = cur.next
                 cur.next = prev
                 prev = cur
                 cur = tmp
-            
-            prevGroup.next, prevGroup = kth, prevGroup.next
+            tmp = prevGroup.next
+            prevGroup.next = kth
+            prevGroup = tmp
         return dummy.next
     
-    def getKthNode(self, node, k):
-        while node and k > 0:
-            k -= 1
-            node = node.next
-        return node
-            
+def getKth(head, k):
+    while k > 0 and head:
+        k -= 1
+        head = head.next
+    return head
