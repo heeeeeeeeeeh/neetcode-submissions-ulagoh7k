@@ -8,24 +8,34 @@ class Solution:
     def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
         if not lists or len(lists) == 0:
             return None
-        while len(lists) > 1:
-            mergedLists=[]
-            for i in range(0, len(lists), 2):
-                l2 = lists[i+1] if i + 1 < len(lists) else None
-                mergedLists.append(self.mergeList(lists[i], l2))
-            lists=mergedLists
-        return lists[0]
+        
+        return divide(lists, 0, len(lists)-1)
     
-    
-    def mergeList(self, l1, l2):
-        dummy = cur =  ListNode()
-        while l1 and l2:
-            if l1.val < l2.val:
-                cur.next = l1
-                l1 = l1.next
-            else:
-                cur.next = l2
-                l2 = l2.next
-            cur = cur.next
-        cur.next = l1 or l2
-        return dummy.next
+def divide(lists, l, r):
+    if l > r:
+        return None
+    elif l == r:
+        return lists[l]
+    mid = l + (r-l)//2
+
+    left = divide(lists, l, mid)
+    right = divide(lists, mid + 1, r)
+    return conquer(left, right)
+
+def conquer(left, right):
+    dummy = ListNode()
+    cur = dummy
+
+    while left and right:
+        if left.val < right.val:
+            cur.next = left
+            left = left.next
+        else:
+            cur.next = right
+            right = right.next
+        cur = cur.next
+    if left:
+        cur.next = left
+    else:
+        cur.next = right
+    return dummy.next
