@@ -9,7 +9,16 @@ class Solution:
     def maxDepth(self, root: Optional[TreeNode]) -> int:
         if not root:
             return 0
-        
-        lH = self.maxDepth(root.left)
-        rH = self.maxDepth(root.right)
-        return 1 + max(lH, rH)
+        q = deque()
+        depth = 0
+        q.append(root)
+        while q:
+            for _ in range(len(q)):
+                node = q.popleft()
+                if node.left:
+                    q.append(node.left)
+                if node.right:
+                    q.append(node.right)
+            depth += 1
+        return depth
+            
