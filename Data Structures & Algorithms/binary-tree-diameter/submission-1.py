@@ -7,15 +7,16 @@
 
 class Solution:
     def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
-        def dfs(root):
-            nonlocal res
-            if not root:
+        maxH = 0
+        def dfs(node):
+            nonlocal maxH
+            if not node:
                 return 0
             
-            lH = dfs(root.left)
-            rH = dfs(root.right)
-            res = max(res, lH + rH)
-            return 1 + max(lH, rH)
-        res = 0
+            leftH = dfs(node.left)
+            rightH = dfs(node.right)
+
+            maxH = max(maxH, leftH + rightH)
+            return 1 + max(leftH, rightH)
         dfs(root)
-        return res
+        return maxH
