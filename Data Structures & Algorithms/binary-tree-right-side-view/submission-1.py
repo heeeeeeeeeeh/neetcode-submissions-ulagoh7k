@@ -7,14 +7,16 @@
 
 class Solution:
     def rightSideView(self, root: Optional[TreeNode]) -> List[int]:
-        def dfs(root, depth):
+        res = []
+
+        def dfs(root, level):
+            nonlocal res
             if not root:
                 return
-            
-            if len(res) == depth:
+
+            if len(res) < level:
                 res.append(root.val)
-            dfs(root.right, depth + 1)
-            dfs(root.left, depth + 1)
-        res = []
-        dfs(root, 0)
+            dfs(root.right, level + 1)
+            dfs(root.left, level + 1)
+        dfs(root, 1)
         return res
