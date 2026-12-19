@@ -9,22 +9,22 @@ class Solution:
     def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:
         cur = root
         while cur:
-            if not cur.left:
+            if cur.left:
+                prev = cur.left
+                while prev.right != None and prev.right != cur:
+                    prev = prev.right
+                if prev.right == cur:
+                    k -= 1
+                    if k == 0:
+                        return cur.val
+                    prev.right = None
+                    cur = cur.right
+                else:
+                    prev.right = cur
+                    cur = cur.left
+            else:
                 k -= 1
                 if k == 0:
                     return cur.val
                 cur = cur.right
-            else:
-                prev = cur.left
-                while prev.right and prev.right != cur:
-                    prev = prev.right
                 
-                if not prev.right:
-                    prev.right = cur
-                    cur = cur.left
-                else:
-                    k -= 1
-                    if k == 0:
-                        return cur.val
-                    cur = cur.right
-        return -1
