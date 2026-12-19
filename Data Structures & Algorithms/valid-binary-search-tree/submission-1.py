@@ -7,12 +7,13 @@
 
 class Solution:
     def isValidBST(self, root: Optional[TreeNode]) -> bool:
-        def dfs(left, root, right):
-            if not root:
+        def dfs(minVal, node, maxVal):
+            if not node:
                 return True
             
-            if left < root.val < right:
-                return (dfs(left, root.left, root.val)
-                        and dfs(root.val, root.right, right))
-            return False
+            if not (minVal < node.val < maxVal):
+                return False
+            
+            return (dfs(minVal, node.left, node.val) and
+                  dfs(node.val, node.right, maxVal))
         return dfs(float("-inf"), root, float("inf"))
