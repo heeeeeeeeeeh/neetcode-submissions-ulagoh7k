@@ -11,21 +11,19 @@ class Codec:
     def serialize(self, root: Optional[TreeNode]) -> str:
         if not root:
             return "#"
-        return (str(root.val) + "."
-                + self.serialize(root.left) + "."
-                + self.serialize(root.right))
+        return str(root.val) + "|" + self.serialize(root.left) + "|" + self.serialize(root.right)
 
         
     # Decodes your encoded data to tree.
     def deserialize(self, data: str) -> Optional[TreeNode]:
-        vals = data.split(".")
+        nodes = data.split("|")
         i = 0
         def dfs():
             nonlocal i
-            if vals[i] == "#":
+            if nodes[i] == "#":
                 i += 1
                 return None
-            node = TreeNode(vals[i])
+            node = TreeNode(int(nodes[i]))
             i += 1
             node.left = dfs()
             node.right = dfs()
