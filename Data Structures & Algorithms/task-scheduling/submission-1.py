@@ -1,12 +1,13 @@
 class Solution:
     def leastInterval(self, tasks: List[str], n: int) -> int:
-        count = Counter(tasks)
+        count = [0] * 26
+        for task in tasks:
+            count[ord(task) - ord('A')] += 1
 
-        maxF = max(count.values())
+        maxf = max(count)
         maxCount = 0
-        for i in count.values():
-            if i == maxF:
-                maxCount += 1
-        
-        time = (maxF-1) * (n + 1) + maxCount
+        for i in count:
+            maxCount += 1 if i == maxf else 0
+
+        time = (maxf - 1) * (n + 1) + maxCount
         return max(len(tasks), time)
