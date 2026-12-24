@@ -1,12 +1,11 @@
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
-        l, r = 0, 1
-        res = 0
+        L, R = 0, 1
+        max_profit = 0
 
-        while r < len(prices):
-            if prices[l] < prices[r]:
-                res = max(res, prices[r] - prices[l])
-            elif prices[l] > prices[r]:
-                l = r
-            r += 1
-        return res
+        for R in range(len(prices)):
+            profit = prices[R] - prices[L]
+            max_profit = max(max_profit, profit)
+            if profit < 0:
+                L = R
+        return max_profit
