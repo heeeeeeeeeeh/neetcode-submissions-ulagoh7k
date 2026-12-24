@@ -1,11 +1,11 @@
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
-        b, s = 0, 1
+        buy, sell = 0, 1
         maxP = 0
-        while s < len(prices):
-            if prices[b] < prices[s]:
-                maxP = max(maxP, prices[s] - prices[b])
+        while sell < len(prices):
+            if prices[buy] > prices[sell]:
+                buy = sell
             else:
-                b=s
-            s += 1
+                maxP = max(maxP, prices[sell]-prices[buy])
+            sell += 1
         return maxP
