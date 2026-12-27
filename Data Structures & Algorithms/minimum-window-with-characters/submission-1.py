@@ -1,28 +1,25 @@
 class Solution:
     def minWindow(self, s: str, t: str) -> str:
-        if len(t) > len(s):
-            return ""
+        minL = float("inf")
+        resStart = resEnd = 0
 
-        countT, countS = Counter(t), defaultdict(int)
-        have, need = 0, len(countT)
-        res, resLen = [-1,-1], float("inf")
+        countT = Counter(t)
+        countS = defaultdict(int)
+        need, have = len(countT), 0
 
         l = 0
         for r in range(len(s)):
-            c = s[r]
-            countS[c] += 1
-            if c in countT and countS[c] == countT[c]:
+            countS[s[r]] += 1
+
+            if s[r] in countT and countS[s[r]] == countT[s[r]]:
                 have += 1
             
             while have == need:
-                if r-l+1 < resLen:
-                    res = [l, r]
-                    resLen = r-l+1
-
-                c = s[l]
-                countS[c] -= 1
-                l += 1
-                if c in countT and countS[c] < countT[c]:
+                if r-l + 1 < minL:
+                    minL = r-l + 1
+                    resStart, resEnd = l, r + 1
+                countS[s[l]] -= 1
+                if s[l] in countT and countS[s[l]] < countT[s[l]]:
                     have -= 1
-        l, r = res
-        return s[l:r+1] if resLen != float("inf") else ""
+                l += 1
+        return s[resStart: resEnd]
